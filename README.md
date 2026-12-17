@@ -24,16 +24,19 @@ Visitors can ask about work experience, technical skills, current projects, care
 
 ## Tech Stack
 
-- Python
+- Python 3.12
+- uv
 - Gradio
 - OpenAI API
 - PyPDF
 - Pushover
 - python-dotenv
+- Managed with `pyproject.toml` and `uv.lock`
 
 ## Prerequisites
 
-- Python 3
+- [uv](https://docs.astral.sh/uv/)
+- Python 3.12
 - An OpenAI API key
 - Optional: Pushover credentials for notifications
 
@@ -46,17 +49,18 @@ git clone <repository-url>
 cd Digital_twin
 ```
 
-Create and activate a virtual environment:
+Install dependencies and create the project environment from the lockfile:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+uv sync --locked
 ```
 
-Install the dependencies:
+`uv` uses `.python-version` and `pyproject.toml` to provision the correct Python version and environment. The lockfile ensures reproducible dependency versions.
+
+To include the optional development dependencies:
 
 ```bash
-python3 -m pip install -r requirements.txt
+uv sync --locked --group dev
 ```
 
 ## Configuration
@@ -85,10 +89,10 @@ Replace `summary.txt` and `linkedin.pdf` with your own profile information, then
 
 ## Run the Application
 
-From the project root:
+From the project root, run the app through `uv`:
 
 ```bash
-python3 app.py
+uv run app.py
 ```
 
 Gradio will print a local URL, typically `http://127.0.0.1:7860`.
@@ -103,8 +107,27 @@ Digital_twin/
 ├── styles.py       # Chat examples, CSS, and browser-side JavaScript
 ├── summary.txt     # Editable professional profile
 ├── linkedin.pdf    # Source data for LinkedIn experience
-└── requirements.txt
+├── pyproject.toml  # Python and dependency configuration
+├── uv.lock         # Reproducible dependency lockfile
+└── .python-version # Project Python version
 ```
+
+## Dependency Management
+
+Add or update dependencies with `uv`:
+
+```bash
+uv add <package-name>
+uv remove <package-name>
+```
+
+For a new development-only dependency:
+
+```bash
+uv add --dev <package-name>
+```
+
+Use `uv sync --locked` after pulling dependency changes to update the environment from `uv.lock`.
 
 ## Privacy and Notifications
 
